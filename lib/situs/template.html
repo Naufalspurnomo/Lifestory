@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id" data-halaman="{{HALAMAN}}" data-turnstile="{{TURNSTILE}}">
+<head>
+<meta charset="utf-8">
+<title>{{JUDUL}}</title>
+<meta name="description" content="{{RINGKASAN}}">
+<link rel="canonical" href="https://lifestory.co.id{{ALAMAT}}">
+<link rel="icon" href="/favicon.ico">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lifestory">
+<meta property="og:locale" content="id_ID">
+<meta property="og:title" content="{{JUDUL}}">
+<meta property="og:description" content="{{RINGKASAN}}">
+<meta property="og:url" content="https://lifestory.co.id{{ALAMAT}}">
+<meta property="og:image" content="https://lifestory.co.id/situs/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#faf6ed">
+<link rel="preload" href="/situs/font/playfair-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/situs/gaya.css">
+<noscript><style>#muat{display:none}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#isi" data-en="Skip to content">Langsung ke isi</a>
+<header><a class="logo" data-hal="beranda" href="/" aria-label="Lifestory"></a>
+<nav aria-label="Utama"><a data-hal="beranda" href="/" data-en="Home">Beranda</a><a data-hal="galeri" href="/gallery" data-en="Gallery">Galeri</a><a data-hal="pohon-keluarga" href="/pohon-keluarga" data-en="Family Tree">Pohon Keluarga</a><a data-hal="tentang" href="/about" data-en="About">Tentang Kami</a><a data-hal="kontak" href="/contact" data-en="Contact">Kontak</a></nav>
+<div class="kanan"><div class="bahasa" role="group" aria-label="Bahasa"><button type="button" data-lang="id">Indonesia</button><button type="button" data-lang="en">English</button></div><div class="akun"><a href="/auth/login?next=%2Fapp" data-en="Sign in">Masuk</a></div><a class="mulai" data-hal="kontak" href="/contact" data-en="Start your story">Mulai Cerita</a><button id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="laci"></button></div></header>
+<div id="laci"><a data-hal="beranda" href="/" data-en="Home">Beranda</a><a data-hal="galeri" href="/gallery" data-en="Gallery">Galeri</a><a data-hal="pohon-keluarga" href="/pohon-keluarga" data-en="Family Tree">Pohon Keluarga</a><a data-hal="tentang" href="/about" data-en="About">Tentang Kami</a><a data-hal="kontak" href="/contact" data-en="Contact">Kontak</a><div class="bahasa" role="group" aria-label="Bahasa"><button type="button" data-lang="id">Indonesia</button><button type="button" data-lang="en">English</button></div><a class="tombol" data-hal="kontak" href="/contact" data-en="Start your story">Mulai Cerita</a><div class="akunlaci"><a href="/auth/login?next=%2Fapp">Masuk</a></div></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="muat" aria-hidden="true"><div></div></div>
+
+<div id="isi">
+<!-- BERANDA -->
+<main class="v" id="v-beranda"{{SEMBUNYI:beranda}}>
+<section id="awal"><div class="pin"><div class="sisi">
+  <h1 data-kata data-en="Begin with one name you never want forgotten.">Mulai dari satu nama yang ingin selalu diingat.</h1>
+  <label for="nama" data-naik style="--tunda:.5s" data-en="Whose name?">Nama siapa?</label>
+  <input class="garisbawah" id="nama" data-naik style="--tunda:.58s" maxlength="26" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Tulis namanya" data-en-ph="Write their name">
+  <div class="usul" data-naik style="--tunda:.66s" role="group" aria-label="Pilih panggilan"></div>
+  <p data-naik style="--tunda:.74s" data-en="We record the interviews, put old photographs in order, and shape them into a book and a film your family can pass on.">Kami merekam wawancara, merapikan foto lama, lalu menyusunnya menjadi buku dan film yang bisa diwariskan keluarga Anda.</p>
+</div></div></section>
+
+<section id="tanyakan" class="bab"><div class="pin"><div class="teks"><h2 data-kata data-en="When did you last ask?">Kapan terakhir kali Anda bertanya?</h2>
+  <p data-naik data-en="We arrive with the questions there was never time for. We record the answers, then gather the photographs, documents, and voice recordings that remain.">Kami datang dengan pertanyaan yang jarang sempat diajukan. Jawabannya kami rekam, lalu kami kumpulkan foto, dokumen, dan rekaman suara yang masih tersimpan.</p><p class="kapan" data-naik data-en="Weeks 1 to 3, interviews">Minggu 1 sampai 3, wawancara</p></div></div></section>
+
+<section id="hal47" class="bab"><div class="pin"><div class="teks"><h2 data-kata data-en="The recipe you thought was lost, on page&nbsp;47">Resep yang Anda kira hilang, di halaman&nbsp;47</h2>
+  <p data-naik data-en="The handwriting, the measurements that were never exact, the stain in the corner. Small things like these are what grandchildren look for first, and what disappears soonest if nobody writes it down.">Tulisan tangannya, takarannya yang tidak pernah pasti, noda di ujung kertas. Hal kecil seperti ini yang pertama dicari cucu, dan yang paling cepat hilang kalau tidak dicatat.</p></div></div></section>
+
+<section id="foto"><div class="pin"><ol>
+  <li><h2 data-en="Once, this was just a photograph.">Dulu, ini cuma foto biasa.</h2></li>
+  <li><h3 data-en="So was this one.">Yang ini juga.</h3></li>
+  <li><h3 data-en="Today's photograph is an old photograph to your grandchildren.">Foto hari ini adalah foto lama bagi cucu Anda.</h3><p data-en="We restore selected photographs and record who is in them while someone still remembers. Then the manuscript, layout, and film are reviewed with your family.">Kami merestorasi foto terpilih dan mencatat siapa saja di dalamnya, selagi masih ada yang ingat. Lalu naskah, tata letak, dan film ditinjau bersama keluarga.</p><p class="kapan" data-en="Weeks 4 to 10, editing">Minggu 4 sampai 10, penyuntingan</p></li></ol>
+  <div class="tanda" aria-hidden="true"><span data-en="what is her name?">siapa nama anak ini?</span></div><div class="tanda" aria-hidden="true"><span data-en="here she is again">ini dia lagi</span></div><div class="tanda" aria-hidden="true"><span data-en="and here, with her grandchildren">dan ini, bersama cucunya</span></div></div></section>
+
+<section id="pohon" class="bab"><div class="pin"><div class="teks"><h2 data-kata data-en="And on it goes, to those who come after">Lalu diteruskan ke cucu dan cicit</h2>
+  <p data-naik data-en="The book and film are handed to the family. The digital family tree opens, so you can keep adding names, photographs, and stories yourself.">Buku dan film diserahkan ke keluarga. Pohon keluarga digital dibuka, supaya Anda bisa terus menambah nama, foto, dan cerita sendiri.</p><p class="kapan" data-naik data-en="Weeks 11 to 12, handover">Minggu 11 sampai 12, penyerahan</p></div></div></section>
+
+<section id="kali"><div class="pin"><div id="tabir"></div><ol><li><h2 data-en="A person dies three times. First, when the breath stops.">Manusia mati tiga kali. Pertama, saat napas terhenti.</h2></li><li><h3 data-en="Second, when the body is buried.">Kedua, saat raga dikuburkan.</h3></li><li><h3 data-en="Third, when the name is no longer spoken by those who loved them.">Ketiga, saat namanya tak lagi disebut oleh orang-orang yang pernah mencintainya.</h3></li><li><h3 data-en="As long as the story is still told, the third never truly comes.">Selama kisahnya masih diceritakan, yang ketiga tak pernah benar-benar terjadi.</h3></li></ol></div></section>
+
+<section id="sampul"><div class="pin"><h2 data-kata data-en="Every family has a cover of its own">Setiap keluarga punya sampulnya sendiri</h2><div id="kapt"></div></div></section>
+
+<div class="bawah">
+<section class="lebar"><div class="pin"><figure><img src="/situs/img/merangkai.webp" alt="Meja kerja dengan contoh kain sampul, lembar kontak foto, dan tata letak buku"></figure><h2 data-kata data-en="Six works for one family">Enam karya untuk satu keluarga</h2></div></section>
+<section class="enam"><div class="pin"><figure id="egambar" aria-hidden="true"></figure><ol id="edaftar"></ol><div class="titik" id="etitik"></div></div></section>
+<section id="pulih" data-c="krem"><div class="geser" id="geser"><img src="/situs/img/sebelum.webp" alt="Foto keluarga lama yang pudar dan retak" loading="lazy"><img class="atas" src="/situs/img/sesudah.webp" alt="Foto yang sama setelah dipulihkan" loading="lazy"><i></i><input type="range" id="gsr" min="0" max="100" value="42" aria-label="Geser untuk membandingkan sebelum dan sesudah restorasi"></div>
+<div><h2 data-kata data-en="Faded, cracked, then back again">Pudar, retak, lalu kembali</h2><p data-naik data-en="Selected photographs are restored before they enter the book. Drag the photo to see the difference.">Foto terpilih kami restorasi sebelum masuk ke buku. Geser fotonya untuk melihat bedanya.</p><small data-en="Image illustrates the restoration process">Gambar ilustrasi proses restorasi</small></div></section>
+<section id="janji" data-benang="96,57,55,72"><h2 data-kata data-en="What we protect when you trust us with your story">Yang kami jaga saat Anda menyerahkan cerita</h2><ul class="baris" id="bjanji"></ul></section>
+<section id="paket" data-benang="72,88,97.6,97.6"><h2 data-kata data-en="More stories, a thicker book">Makin banyak cerita, makin tebal bukunya</h2><p data-naik data-en="Three studio packages. The digital family tree stays free, with or without one.">Tiga paket studio. Pohon keluarga digital tetap gratis, dengan atau tanpa paket.</p><div class="tiga" id="tiga"></div>
+<p class="luar" data-en="Need something beyond these? <a class=&quot;taut&quot; href=&quot;/contact&quot;>Tell us what you have in mind</a>">Butuh sesuatu di luar paket? <a class="taut" data-hal="kontak" href="/contact">Bicarakan kebutuhan khusus Anda</a></p></section>
+<section id="tanya"><h2 data-kata data-en="What families usually ask">Yang biasanya ditanyakan keluarga</h2><div id="faq"></div></section>
+<section class="tutup terang" data-c="krem"><img src="/situs/img/kopi.webp" alt="Percakapan keluarga di meja makan dengan kopi dan foto lama" loading="lazy"><div class="isi"><h2 data-en="The story of <span class=N></span> starts with a cup of coffee">Kisah <span class="N"></span> dimulai dari secangkir kopi</h2>
+<p data-en="The first consultation is free and takes 30 minutes. No pitch deck, just a conversation. You do not need a complete archive.">Konsultasi pertama gratis, 30 menit. Tidak ada pitch deck, hanya percakapan. Tidak perlu datang dengan arsip lengkap.</p><div class="aksi"><a class="tombol" data-hal="kontak" href="/contact" data-en="Write to us">Tulis surat untuk kami</a><a class="taut" data-wa href="https://wa.me/628889977771" data-en="or go straight to WhatsApp">atau langsung ke WhatsApp</a></div></div></section>
+</div></main>
+
+<!-- GALERI -->
+<main class="v" id="v-galeri"{{SEMBUNYI:galeri}}>
+<section class="panggung" aria-roledescription="carousel"><div class="buku" id="gbuku" aria-live="polite"></div><div class="pilih"><ol id="gpilih"></ol><div class="panah"><button type="button" id="gkiri" aria-label="Buku sebelumnya"></button><button type="button" id="gkanan" aria-label="Buku berikutnya"></button></div></div></section>
+<div class="bawah"><section class="fitur" data-benang="70,46.5,46.5,58"><div><h2 data-kata data-en="No two books begin the same way">Tidak ada dua buku yang berangkat dari titik yang sama</h2><p data-naik style="margin-top:26px" data-en="The covers here are directions, not templates. We start from one, then shape it around the person and the family's taste.">Sampul di sini adalah arah, bukan templat. Kami mulai dari salah satunya, lalu menyesuaikannya dengan kepribadian dan selera keluarga.</p><p data-naik style="margin-top:34px"><a class="tombol" data-hal="kontak" href="/contact" data-en="Talk about your cover">Bicarakan sampul Anda</a></p></div><figure data-buka><img src="/situs/img/merangkai.webp" alt="Contoh kain dan tata letak buku di meja kerja" loading="lazy"></figure></section></div></main>
+
+<!-- POHON KELUARGA -->
+<main class="v" id="v-pohon-keluarga"{{SEMBUNYI:pohon-keluarga}}>
+<section class="panggung"><div class="sisi"><h1 data-kata data-en="A family tree that keeps growing">Pohon keluarga yang terus tumbuh</h1><p data-naik data-en="Collect names, photographs, and stories in one place, then invite relatives to fill in what you do not know. Free, with or without a studio package.">Kumpulkan nama, foto, dan cerita di satu tempat, lalu ajak saudara mengisi yang tidak Anda ketahui. Gratis, dengan atau tanpa paket studio.</p><div class="aksi" data-naik><a class="tombol" data-daftar="buat" href="/auth/register?next=/app">Buat akun gratis</a><a class="taut" data-masuk href="/auth/login?next=%2Fapp" data-en="Sign in to my tree">Masuk ke pohon saya</a></div></div></section>
+<div class="bawah"><section id="coba"><h2 data-kata data-en="Try it. Start with the names you remember.">Coba dulu. Mulai dari nama yang Anda ingat.</h2><p data-naik data-en="Fill in the boxes and the lines will follow. Nothing here is saved or sent.">Isi kotaknya, garisnya akan menyusul. Yang ditulis di sini tidak disimpan dan tidak dikirim ke mana pun.</p><div class="denah" id="denah"></div><div class="simpan"><p id="hitung" aria-live="polite"></p><a class="tombol" data-daftar="lanjut" href="/auth/register?next=/app">Lanjutkan di akun gratis</a></div></section>
+<section class="fitur"><figure data-buka><img src="/situs/img/silsilah.webp" alt="Silsilah keluarga berbingkai" loading="lazy"></figure><div><h2 data-kata data-en="One place for the whole family">Satu tempat untuk seluruh keluarga</h2><ul id="fpohon"></ul></div></section></div></main>
+
+<!-- TENTANG -->
+<main class="v" id="v-tentang"{{SEMBUNYI:tentang}}>
+<section class="panggung"><div class="sisi"><h1 data-kata data-en="We write families as they truly lived.">Kami menulis keluarga seperti ia benar-benar hidup.</h1><p data-naik data-en="From dining-table conversations, fading albums, and names rarely mentioned, we shape books, short films, and family archives made to be passed on.">Dari percakapan di meja makan, album yang mulai pudar, sampai nama yang jarang disebut, kami susun menjadi buku, film pendek, dan arsip keluarga yang layak diwariskan.</p></div></section>
+<div class="bawah"><section class="kutip" data-c="krem"><figure><blockquote data-kata data-en="Life happens once. Stories left unwritten disappear with the person who carries them.">Hidup hanya satu kali. Cerita yang tidak ditulis akan hilang bersama orang yang membawanya.</blockquote><figcaption data-en="Lifestory Studio, since 2018">Studio Lifestory, sejak 2018</figcaption></figure><div class="gambar" data-buka><img src="/situs/img/tangan.webp" alt="Tangan seorang lansia membuka album foto lama" loading="lazy"></div></section>
+<section class="babak" data-benang="53.8,53.8,46.4,53.8"><h2 data-kata data-en="Three acts, one legacy">Tiga babak, satu warisan</h2><div id="babak"></div></section>
+<section class="kini"><h2 data-kata data-en="What goes first is not the photograph but its story">Yang hilang duluan bukan fotonya, tapi ceritanya</h2><ul class="baris" id="bkini"></ul></section>
+<section class="siapa"><h2 data-kata data-en="For families ready to stop postponing">Untuk keluarga yang ingin berhenti menunda</h2><div class="jalan" id="jalan"></div></section>
+<section class="tutup terang" data-c="krem"><img src="/situs/img/kopi.webp" alt="" loading="lazy"><div class="isi"><h2 data-kata data-en="Bring one name. We will help with the rest.">Bawa satu nama. Kami bantu susun sisanya.</h2><p data-en="Tell us who you want to preserve, and we will help you choose the form that makes the most sense.">Cukup ceritakan siapa yang ingin diabadikan, lalu kami bantu menentukan bentuk yang paling masuk akal.</p><div class="aksi"><a class="tombol" data-hal="kontak" href="/contact" data-en="Tell us about your family">Bicarakan keluarga Anda</a></div></div></section></div></main>
+
+<!-- KONTAK -->
+<main class="v" id="v-kontak"{{SEMBUNYI:kontak}}>
+<section class="panggung"><div class="kiri"><h1 data-kata data-en="Hello, let us begin with a cup of coffee.">Halo, mari kita mulai dengan secangkir kopi.</h1><p data-naik data-en="Every project begins with a calm conversation. Fill in the letter, and it opens in WhatsApp for you to check before sending.">Setiap proyek dimulai dari percakapan yang tenang. Isi suratnya, lalu pesannya terbuka di WhatsApp untuk Anda periksa sebelum dikirim.</p></div>
+<form class="surat" id="surat" data-naik autocomplete="on"></form></section>
+<div class="bawah"><section class="alamat"><h2 data-kata data-en="Or reach the studio directly">Atau hubungi studio langsung</h2><div data-naik><small>WhatsApp</small><a href="https://wa.me/628889977771">+62 888 9977 771</a></div><div data-naik style="--tunda:.1s"><small>Email</small><a href="mailto:lifestory.co.id@gmail.com">lifestory.co.id@gmail.com</a></div><div data-naik style="--tunda:.2s"><small data-en="Studio, Sidoarjo">Studio, Sidoarjo</small><a href="https://maps.google.com/?q=Jl.%20Delima%20Selatan%20III%20No.1%2C%20Tambaksari%2C%20Tambakrejo%2C%20Waru%2C%20Sidoarjo%2061256">Jl. Delima Selatan III No.1, Tambaksari, Tambakrejo, Waru, Sidoarjo 61256</a></div></section></div></main>
+</div>
+
+<footer class="terang"><div class="atas"><div><p style="max-width:34ch" data-en="A family biography studio for interviews, photo archives, books, film, and digital family trees.">Studio biografi keluarga untuk wawancara, arsip foto, buku, video, dan pohon keluarga digital.</p></div>
+<div><a href="https://wa.me/628889977771">+62 888 9977 771</a><a href="mailto:lifestory.co.id@gmail.com">lifestory.co.id@gmail.com</a><p>Jl. Delima Selatan III No.1, Tambaksari, Tambakrejo, Kec. Waru, Kabupaten Sidoarjo, Jawa Timur 61256</p></div>
+<div><a data-hal="beranda" href="/" data-en="Home">Beranda</a><a data-hal="galeri" href="/gallery" data-en="Gallery">Galeri</a><a data-hal="pohon-keluarga" href="/pohon-keluarga" data-en="Family tree">Pohon keluarga</a><a data-hal="tentang" href="/about" data-en="About">Tentang kami</a><a data-hal="kontak" href="/contact" data-en="Contact">Kontak</a></div>
+<div><a href="/privacy-policy" data-en="Privacy policy">Kebijakan privasi</a><a href="/terms" data-en="Terms and conditions">Syarat dan ketentuan</a></div></div>
+<a class="besar" data-hal="beranda" href="/" aria-label="Lifestory"></a><div class="akhir"><p>© 2026 Lifestory.co</p><p data-en="All rights reserved">Hak cipta dilindungi</p></div></footer>
+
+<script type="importmap">{"imports":{"three":"/situs/vendor/three.module.min.js","three/addons/":"/situs/vendor/addons/"}}</script>
+<script src="/situs/vendor/lenis.min.js"></script>
+<script src="/situs/ui.js"></script>
+<script type="module">import('/situs/adegan.js').catch(e=>{console.error(e);app.gagal()})</script>
+</body></html>

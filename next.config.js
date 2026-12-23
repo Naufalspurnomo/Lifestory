@@ -47,9 +47,36 @@ const nextConfig = {
     qualities: [75, 82, 90],
   },
 
+  // The marketing site is a single 3D document (public/situs + lib/situs).
+  // `beforeFiles` lets it take over these URLs while the previous React pages
+  // stay in app/ as a fallback: remove this block to bring them back.
+  async rewrites() {
+    return {
+      beforeFiles: [
+        { source: "/", destination: "/situs-halaman/beranda" },
+        { source: "/gallery", destination: "/situs-halaman/galeri" },
+        {
+          source: "/pohon-keluarga",
+          destination: "/situs-halaman/pohon-keluarga",
+        },
+        { source: "/about", destination: "/situs-halaman/tentang" },
+        { source: "/contact", destination: "/situs-halaman/kontak" },
+      ],
+    };
+  },
+
   // Security headers
   async headers() {
     return [
+      {
+        source: "/situs/:folder(img|font|vendor)/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=86400, stale-while-revalidate=604800",
+          },
+        ],
+      },
       {
         // Apply to all routes
         source: "/:path*",
