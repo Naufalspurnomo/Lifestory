@@ -12,6 +12,10 @@ import {
 export const dynamic = "force-static";
 export const dynamicParams = false;
 
+// Changes on every deploy, so scripts and styles can be cached forever.
+const assetVersion =
+  process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 10) ?? Date.now().toString(36);
+
 export function generateStaticParams() {
   return Object.keys(situsPages).map((halaman) => ({ halaman }));
 }
@@ -32,7 +36,8 @@ export async function GET(
   const html = renderSitusHtml(
     template,
     halaman as SitusPageId,
-    process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY
+    process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY,
+    assetVersion
   );
 
   return new Response(html, {

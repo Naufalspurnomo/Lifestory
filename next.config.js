@@ -53,6 +53,7 @@ const nextConfig = {
   async rewrites() {
     return {
       beforeFiles: [
+        { source: "/situs/v/:version/:path*", destination: "/situs/:path*" },
         { source: "/", destination: "/situs-halaman/beranda" },
         { source: "/gallery", destination: "/situs-halaman/galeri" },
         {
@@ -69,11 +70,20 @@ const nextConfig = {
   async headers() {
     return [
       {
-        source: "/situs/:folder(img|font|vendor)/:path*",
+        source: "/situs/:folder(v|font|vendor)/:path*",
         headers: [
           {
             key: "Cache-Control",
-            value: "public, max-age=86400, stale-while-revalidate=604800",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+      {
+        source: "/situs/img/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=604800, stale-while-revalidate=2592000",
           },
         ],
       },

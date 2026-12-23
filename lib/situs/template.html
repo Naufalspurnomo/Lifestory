@@ -16,8 +16,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#faf6ed">
+<script type="importmap">{"imports":{"three":"/situs/vendor/three.module.min.js","three/addons/":"/situs/vendor/addons/"}}</script>
+<link rel="preload" as="image" fetchpriority="high" href="/situs/img/diam/{{DIAM}}-p.webp" media="(max-width:760px),(max-aspect-ratio:19/20)">
+<link rel="preload" as="image" fetchpriority="high" href="/situs/img/diam/{{DIAM}}-w.webp" media="(min-width:761px) and (min-aspect-ratio:19/10)">
+<link rel="preload" as="image" fetchpriority="high" href="/situs/img/diam/{{DIAM}}-l.webp" media="(min-width:761px) and (min-aspect-ratio:19/20) and (max-aspect-ratio:189/100)">
+<link rel="modulepreload" href="/situs/vendor/three.module.min.js">
+<link rel="modulepreload" href="/situs/v/{{V}}/adegan.js"><link rel="modulepreload" href="/situs/v/{{V}}/cerita.js"><link rel="modulepreload" href="/situs/v/{{V}}/efek.js">
 <link rel="preload" href="/situs/font/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/situs/gaya.css">
+<link rel="stylesheet" href="/situs/v/{{V}}/gaya.css">
 <noscript><style>#muat{display:none}</style></noscript>
 </head>
 <body>
@@ -27,7 +33,7 @@
 <div class="kanan"><div class="bahasa" role="group" aria-label="Bahasa"><button type="button" data-lang="id">Indonesia</button><button type="button" data-lang="en">English</button></div><div class="akun"><a href="/auth/login?next=%2Fapp" data-en="Sign in">Masuk</a></div><a class="mulai" data-hal="kontak" href="/contact" data-en="Start your story">Mulai Cerita</a><button id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="laci"></button></div></header>
 <div id="laci"><a data-hal="beranda" href="/" data-en="Home">Beranda</a><a data-hal="galeri" href="/gallery" data-en="Gallery">Galeri</a><a data-hal="pohon-keluarga" href="/pohon-keluarga" data-en="Family Tree">Pohon Keluarga</a><a data-hal="tentang" href="/about" data-en="About">Tentang Kami</a><a data-hal="kontak" href="/contact" data-en="Contact">Kontak</a><div class="bahasa" role="group" aria-label="Bahasa"><button type="button" data-lang="id">Indonesia</button><button type="button" data-lang="en">English</button></div><a class="tombol" data-hal="kontak" href="/contact" data-en="Start your story">Mulai Cerita</a><div class="akunlaci"><a href="/auth/login?next=%2Fapp">Masuk</a></div></div>
 <canvas id="gl" aria-hidden="true"></canvas>
-<div id="muat" aria-hidden="true"><div></div></div>
+<div id="muat" aria-hidden="true"></div>
 
 <div id="isi">
 <!-- BERANDA -->
@@ -41,7 +47,7 @@
 </div></div></section>
 
 <section id="tanyakan" class="bab"><div class="pin"><div class="teks"><h2 data-kata data-en="When did you last ask?">Kapan terakhir kali Anda bertanya?</h2>
-  <p data-naik data-en="We arrive with the questions there was never time for. We record the answers, then gather the photographs, documents, and voice recordings that remain.">Kami datang dengan pertanyaan yang jarang sempat diajukan. Jawabannya kami rekam, lalu kami kumpulkan foto, dokumen, dan rekaman suara yang masih tersimpan.</p><p class="kapan" data-naik data-en="Weeks 1 to 3, interviews">Minggu 1 sampai 3, wawancara</p></div></div></section>
+  <p data-naik data-en="We arrive with the questions there was never time for. We record the answers, then gather the photographs, documents, and voice recordings that remain.">Kami datang dengan pertanyaan yang jarang sempat diajukan. Jawabannya kami rekam, lalu kami kumpulkan foto, dokumen, dan rekaman suara yang masih tersimpan.</p></div></div></section>
 
 <section id="hal47" class="bab"><div class="pin"><div class="teks"><h2 data-kata data-en="The recipe you thought was lost, on page&nbsp;47">Resep yang Anda kira hilang, di halaman&nbsp;47</h2>
   <p data-naik data-en="The handwriting, the measurements that were never exact, the stain in the corner. Small things like these are what grandchildren look for first, and what disappears soonest if nobody writes it down.">Tulisan tangannya, takarannya yang tidak pernah pasti, noda di ujung kertas. Hal kecil seperti ini yang pertama dicari cucu, dan yang paling cepat hilang kalau tidak dicatat.</p></div></div></section>
@@ -49,18 +55,18 @@
 <section id="foto"><div class="pin"><ol>
   <li><h2 data-en="Once, this was just a photograph.">Dulu, ini cuma foto biasa.</h2></li>
   <li><h3 data-en="So was this one.">Yang ini juga.</h3></li>
-  <li><h3 data-en="Today's photograph is an old photograph to your grandchildren.">Foto hari ini adalah foto lama bagi cucu Anda.</h3><p data-en="We restore selected photographs and record who is in them while someone still remembers. Then the manuscript, layout, and film are reviewed with your family.">Kami merestorasi foto terpilih dan mencatat siapa saja di dalamnya, selagi masih ada yang ingat. Lalu naskah, tata letak, dan film ditinjau bersama keluarga.</p><p class="kapan" data-en="Weeks 4 to 10, editing">Minggu 4 sampai 10, penyuntingan</p></li></ol>
+  <li><h3 data-en="Today's photograph is an old photograph to your grandchildren.">Foto hari ini adalah foto lama bagi cucu Anda.</h3><p data-en="We restore selected photographs and record who is in them while someone still remembers. Then the manuscript, layout, and film are reviewed with your family.">Kami merestorasi foto terpilih dan mencatat siapa saja di dalamnya, selagi masih ada yang ingat. Lalu naskah, tata letak, dan film ditinjau bersama keluarga.</p></li></ol>
   <div class="tanda" aria-hidden="true"><span data-en="what is her name?">siapa nama anak ini?</span></div><div class="tanda" aria-hidden="true"><span data-en="here she is again">ini dia lagi</span></div><div class="tanda" aria-hidden="true"><span data-en="and here, with her grandchildren">dan ini, bersama cucunya</span></div></div></section>
 
 <section id="pohon" class="bab"><div class="pin"><div class="teks"><h2 data-kata data-en="And on it goes, to those who come after">Lalu diteruskan ke cucu dan cicit</h2>
-  <p data-naik data-en="The book and film are handed to the family. The digital family tree opens, so you can keep adding names, photographs, and stories yourself.">Buku dan film diserahkan ke keluarga. Pohon keluarga digital dibuka, supaya Anda bisa terus menambah nama, foto, dan cerita sendiri.</p><p class="kapan" data-naik data-en="Weeks 11 to 12, handover">Minggu 11 sampai 12, penyerahan</p></div></div></section>
+  <p data-naik data-en="The book and film are handed to the family. The digital family tree opens, so you can keep adding names, photographs, and stories yourself.">Buku dan film diserahkan ke keluarga. Pohon keluarga digital dibuka, supaya Anda bisa terus menambah nama, foto, dan cerita sendiri.</p></div></div></section>
 
 <section id="kali"><div class="pin"><div id="tabir"></div><ol><li><h2 data-en="A person dies three times. First, when the breath stops.">Manusia mati tiga kali. Pertama, saat napas terhenti.</h2></li><li><h3 data-en="Second, when the body is buried.">Kedua, saat raga dikuburkan.</h3></li><li><h3 data-en="Third, when the name is no longer spoken by those who loved them.">Ketiga, saat namanya tak lagi disebut oleh orang-orang yang pernah mencintainya.</h3></li><li><h3 data-en="As long as the story is still told, the third never truly comes.">Selama kisahnya masih diceritakan, yang ketiga tak pernah benar-benar terjadi.</h3></li></ol></div></section>
 
 <section id="sampul"><div class="pin"><h2 data-kata data-en="Every family has a cover of its own">Setiap keluarga punya sampulnya sendiri</h2><div id="kapt"></div></div></section>
 
 <div class="bawah">
-<section class="lebar"><div class="pin"><figure><img src="/situs/img/merangkai.webp" alt="Meja kerja dengan contoh kain sampul, lembar kontak foto, dan tata letak buku"></figure><h2 data-kata data-en="Six works for one family">Enam karya untuk satu keluarga</h2></div></section>
+<section class="lebar"><div class="pin"><figure><img src="/situs/img/merangkai.webp" loading="lazy" alt="Meja kerja dengan contoh kain sampul, lembar kontak foto, dan tata letak buku"></figure><h2 data-kata data-en="Six works for one family">Enam karya untuk satu keluarga</h2></div></section>
 <section class="enam"><div class="pin"><figure id="egambar" aria-hidden="true"></figure><ol id="edaftar"></ol><div class="titik" id="etitik"></div></div></section>
 <section id="pulih" data-c="krem"><div class="geser" id="geser"><img src="/situs/img/sebelum.webp" alt="Foto keluarga lama yang pudar dan retak" loading="lazy"><img class="atas" src="/situs/img/sesudah.webp" alt="Foto yang sama setelah dipulihkan" loading="lazy"><i></i><input type="range" id="gsr" min="0" max="100" value="42" aria-label="Geser untuk membandingkan sebelum dan sesudah restorasi"></div>
 <div><h2 data-kata data-en="Faded, cracked, then back again">Pudar, retak, lalu kembali</h2><p data-naik data-en="Selected photographs are restored before they enter the book. Drag the photo to see the difference.">Foto terpilih kami restorasi sebelum masuk ke buku. Geser fotonya untuk melihat bedanya.</p><small data-en="Image illustrates the restoration process">Gambar ilustrasi proses restorasi</small></div></section>
@@ -105,8 +111,7 @@
 <div><a href="/privacy-policy" data-en="Privacy policy">Kebijakan privasi</a><a href="/terms" data-en="Terms and conditions">Syarat dan ketentuan</a></div></div>
 <a class="besar" data-hal="beranda" href="/" aria-label="Lifestory"></a><div class="akhir"><p>© 2026 Lifestory.co</p><p data-en="All rights reserved">Hak cipta dilindungi</p></div></footer>
 
-<script type="importmap">{"imports":{"three":"/situs/vendor/three.module.min.js","three/addons/":"/situs/vendor/addons/"}}</script>
 <script src="/situs/vendor/lenis.min.js"></script>
-<script src="/situs/ui.js"></script>
-<script type="module">import('/situs/adegan.js').catch(e=>{console.error(e);app.gagal()})</script>
+<script src="/situs/v/{{V}}/ui.js"></script>
+<script type="module">import('/situs/v/{{V}}/adegan.js').catch(e=>{console.error(e);app.gagal()})</script>
 </body></html>

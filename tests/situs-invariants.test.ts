@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { existsSync, readFileSync, readdirSync } from "fs";
+import { existsSync, readFileSync } from "fs";
 import { join } from "path";
 import { renderSitusHtml, situsPages, type SitusPageId } from "../lib/situs/pages";
 
@@ -39,10 +39,8 @@ describe("3D marketing site", () => {
     const paths = new Set(template.match(/\/situs\/[\w./-]+\.\w+/g));
     for (const file of paths) expect(existsSync(join(root, "public", file))).toBe(true);
     const css = source("public/situs/gaya.css");
-    for (const [, file] of css.matchAll(/url\(((?:img|font)\/[^)]+)\)/g)) {
-      expect(readdirSync(join(root, "public/situs", file.split("/")[0]))).toContain(
-        file.split("/")[1]
-      );
+    for (const [, file] of css.matchAll(/url\(\/situs\/((?:img|font)\/[^)]+)\)/g)) {
+      expect(existsSync(join(root, "public/situs", file))).toBe(true);
     }
   });
 

@@ -12,12 +12,15 @@ const cv=$('#gl'),R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:!!ap
 R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.12;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFShadowMap;
 const S=new THREE.Scene(),cam=new THREE.PerspectiveCamera(26,1,.5,90);S.background=app.transparan?null:new THREE.Color('#2a1f16');
 const aniso=Math.min(8,R.capabilities.getMaxAnisotropy()),TL=new THREE.TextureLoader();
-let jml=0;const maju=()=>app.maju?.(++jml/19);const muat=(f,srgb,rep)=>TL.loadAsync('/situs/img/'+f).then(t=>{maju();if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=aniso;if(rep){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(...rep)}return t});
+let jml=0;const maju=()=>app.maju?.(++jml/11);const KECIL=(innerWidth<760)?'-k.webp':'.webp',muat=(f,srgb,rep)=>TL.loadAsync('/situs/img/'+f).then(t=>{maju();if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=aniso;if(rep){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(...rep)}return t});
 const gambar=f=>new Promise(r=>{const i=new Image;i.onload=()=>{maju();r(i)};i.onerror=()=>r(null);i.src='/situs/img/'+f});
 const kanvas=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
 const tex=(c,srgb=true)=>{const t=new THREE.CanvasTexture(c);if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=aniso;return t};
 const huruf=Promise.race([Promise.all(['400 90px Playfair','300 90px Playfair','500 30px Playfair','400 60px "Reenie Beanie"'].map(f=>document.fonts.load(f))),new Promise(r=>setTimeout(r,3000))]).catch(()=>{});
-const [linen,linenN,kulitN,kulit,kertasT,imKulit,tanda,g1,g2,g3,c1,c2,c3,c4,imG1,imFilm,imMend]=await Promise.all([muat('linen.jpg',1,[20,16]),muat('linen_n.jpg',0,[20,16]),muat('kulit_n.jpg',0,[1,1]),muat('kulit.jpg',1,[1,1]),gambar('kertas.jpg'),gambar('kulit_h.jpg'),gambar('tanda.png'),muat('gen1.webp',1),muat('gen2.webp',1),muat('gen3.webp',1),muat('c1.webp',1),muat('c2.webp',1),muat('c3.webp',1),muat('c4.webp',1),gambar('gen1.webp'),gambar('film.webp'),gambar('mendengar.webp'),huruf]);
+// yang tidak terlihat di layar pertama dimuat setelah adegan tampil
+const nanti=f=>{const c=kanvas(4,4),g=c.getContext('2d');g.fillStyle='#cfc4ae';g.fillRect(0,0,4,4);const t=tex(c);t.isi=async()=>{if(t.sudah)return;t.sudah=1;const i=new Image;i.src='/situs/img/'+f;try{await i.decode()}catch{return}t.dispose();t.image=i;t.needsUpdate=true;R.initTexture(t)};return t};
+const g3=nanti('gen3.webp'),c1=nanti('c1.webp'),c2=nanti('c2.webp'),c3=nanti('c3.webp'),c4=nanti('c4.webp');let imFilm=null,imMend=null;
+const [linen,linenN,kulitN,kulit,kertasT,imKulit,tanda,g1,g2,imG1]=await Promise.all([muat('linen'+KECIL,1,[20,16]),muat('linen_n'+KECIL,0,[20,16]),muat('kulit_n'+KECIL,0,[1,1]),muat('kulit'+KECIL,1,[1,1]),gambar('kertas'+KECIL),gambar('kulit_h'+KECIL),gambar('tanda.webp'),muat('gen1.webp',1),muat('gen2.webp',1),gambar('gen1.webp'),huruf,g3.isi()]);
 
 // ---------- pantulan ruangan
 {const e=new THREE.Scene();e.background=new THREE.Color(.30,.255,.205);const box=(x,y,z,w,h,i,c)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(i),side:2}));m.position.set(x,y,z);m.lookAt(0,0,0);e.add(m)};
@@ -81,10 +84,17 @@ const gKartu=g=>{const q=g.createLinearGradient(-370,-450,370,450);q.addColorSto
   g.fillStyle='#2d2a3c';g.font=`400 100px ${TG}`;g.fillText('Sayur lodeh',-262,-338);g.font=`400 57px ${TG}`;['Santan 1 butir, peras 2 kali','Labu siam, kacang panjang,','terong, melinjo + daunnya','Tempe semangit sedikit saja','Lengkuas digeprek, salam 3','','Santan kental masuk terakhir.','Jangan ditinggal, diaduk terus!'].forEach((s,i)=>g.fillText(s,-262,-242+i*70));
   };
 const en=(a,b)=>app.lang==='en'?b:a;
-const muka={},buatMuka=k=>muka[k]??=(()=>{const c=kanvas(PW,PH),t=tex(c);HAL[k](c.getContext('2d'),app.nama);return t})();
+// halaman buku digambar satu per satu setelah adegan tampil, bukan sekaligus di awal
+const muka={},belum=[],tiruan={},buatMuka=k=>muka[k]??=(()=>{const c=kanvas(4,4),g=c.getContext('2d'),t=tex(c);g.fillStyle=k==='pelapis'?'#2b2018':C.kertas;g.fillRect(0,0,4,4);t.nama_=k;belum.push(k);return t})();
+const ulang=k=>{if(muka[k]&&!belum.includes(k)){HAL[k](muka[k].image.getContext('2d'),app.nama);muka[k].needsUpdate=true}};
+const gambarHal=k=>{const i=belum.indexOf(k);if(i<0)return;belum.splice(i,1);const c=muka[k].image;c.width=PW;c.height=PH;HAL[k](c.getContext('2d'),app.nama);for(const t of[muka[k],...(tiruan[k]||[])]){t.dispose();t.needsUpdate=true;R.initTexture(t)}};
+const napas=(ms=0)=>new Promise(r=>setTimeout(r,ms));
+let sisaJanji;const sisa=()=>sisaJanji??=(async()=>{const jeda=app.tampilan==='beranda'?24:0,film=Promise.all([gambar('film.webp'),gambar('mendengar.webp')]).then(([a,b])=>{imFilm=a;imMend=b});
+ if(app.tampilan==='pohon-keluarga')for(const k of['pohonKiri','pohonKanan'])gambarHal(k);if(app.tampilan!=='beranda')for(const t of[c4,c1,c3,c2,g3])await t.isi();
+ for(const k of[...belum])if(k!=='film'&&k!=='teksD'){gambarHal(k);await napas(jeda)}if(app.tampilan==='beranda')for(const t of[g3,c4,c1,c3,c2]){await t.isi();await napas(jeda)}await film;while(belum.length){gambarHal(belum[0]);await napas(jeda)}})();
 
 // ---------- sampul: kulit, bingkai timbul, nama foil emas
-const SW=PONSEL?1100:1600,SH=Math.round(SW*CH/CW),cW=kanvas(SW,SH),cM=kanvas(SW,SH),cB=kanvas(SW,SH),tW=tex(cW),tM=tex(cM,false),tB=tex(cB,false),kulitWarna=await gambar('kulit.jpg');
+const SW=PONSEL?1100:1600,SH=Math.round(SW*CH/CW),cW=kanvas(SW,SH),cM=kanvas(SW,SH),cB=kanvas(SW,SH),tW=tex(cW),tM=tex(cM,false),tB=tex(cB,false),kulitWarna=await gambar('kulit'+KECIL);
 const uFoil={value:1},uWaktu={value:0},mSampul=new THREE.MeshPhysicalMaterial({map:tW,metalnessMap:tM,roughnessMap:tM,metalness:1,roughness:1,bumpMap:tB,bumpScale:PONSEL?5:7,clearcoat:.12,clearcoatRoughness:.5});
 mSampul.onBeforeCompile=s=>{s.uniforms.uFoil=uFoil;s.fragmentShader=s.fragmentShader.replace('void main() {','uniform float uFoil;float hh(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);}float nn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hh(i),hh(i+vec2(1,0)),f.x),mix(hh(i+vec2(0,1)),hh(i+1.),f.x),f.y);}float ada=1.;void main() {')
  .replace('#include <map_fragment>',`#include <map_fragment>
@@ -117,7 +127,7 @@ let GX=0,GY=T,tR=T,tL=0,O=0;
 const profil=(f,geser)=>{let x=GX,y=GY+geser;X[0]=x;Y[0]=y;const lk=Math.sin(Math.PI*f)*.55;for(let i=1;i<=N;i++){const s=(i-.5)*dS,a=Math.atan(lereng(s,tR-GY,O)),b=Math.PI-Math.atan(lereng(s,tL-GY,O)),e=cl(f+lk*Math.cos(Math.PI*f)*(s/W-.5)*.9),th=mix(a,b,e)-Math.sin(Math.PI*f)*.21*Math.sin(Math.PI*s/W)*(f<.5?1:-1);x+=Math.cos(th)*dS;y+=Math.sin(th)*dS;X[i]=x;Y[i]=y}};
 const geoLembar=()=>{const g=new THREE.BufferGeometry(),p=new Float32Array((N+1)*6),u=new Float32Array((N+1)*4),ix=[];for(let i=0;i<=N;i++){u.set([i/N,1,i/N,0],i*4);if(i<N){const a=i*2;ix.push(a,a+1,a+2,a+1,a+3,a+2)}}g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('uv',new THREE.BufferAttribute(u,2));g.setIndex(ix);return g};
 const isiLembar=g=>{const p=g.attributes.position.array;for(let i=0;i<=N;i++){const k=i*6;p[k]=p[k+3]=X[i];p[k+1]=p[k+4]=Y[i];p[k+2]=-H/2;p[k+5]=H/2}g.attributes.position.needsUpdate=true;g.computeVertexNormals()};
-const mK=(t,side,balik)=>{if(balik){t=t.clone();t.wrapS=THREE.RepeatWrapping;t.repeat.x=-1;t.offset.x=1;t.needsUpdate=true}return new THREE.MeshStandardMaterial({map:t,roughness:.95,side,shadowSide:THREE.DoubleSide,envMapIntensity:.55,color:'#dcd6ca'})};
+const mK=(t,side,balik)=>{if(balik){const n=t.nama_;t=t.clone();(tiruan[n]??=[]).push(t);t.wrapS=THREE.RepeatWrapping;t.repeat.x=-1;t.offset.x=1;t.needsUpdate=true}return new THREE.MeshStandardMaterial({map:t,roughness:.95,side,shadowSide:THREE.DoubleSide,envMapIntensity:.55,color:'#dcd6ca'})};
 const cT=kanvas(4,256);{const g=cT.getContext('2d');for(let y=0;y<256;y++){const v=170+Math.random()*85;g.fillStyle=`rgb(${v},${v},${v})`;g.fillRect(0,y,4,1)}}
 const mTepi=new THREE.MeshPhysicalMaterial({color:'#cdae78',map:tex(cT),bumpMap:tex(cT,false),bumpScale:1.2,metalness:.82,roughness:.4,side:2});   // tepi halaman disepuh emas logo
 const geoTepi=()=>{const g=new THREE.BufferGeometry(),n=N+1,p=new Float32Array((n*4+4)*3),u=new Float32Array((n*4+4)*2),ix=[];for(let s=0;s<2;s++)for(let i=0;i<N;i++){const a=s*n*2+i*2;ix.push(a,a+1,a+2,a+1,a+3,a+2)}const b=n*4;ix.push(b,b+1,b+2,b+1,b+3,b+2);g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('uv',new THREE.BufferAttribute(u,2));g.setIndex(ix);return g};
@@ -187,12 +197,12 @@ const uPena={value:0};{const m=lembar[2].r[0].material;m.onBeforeCompile=s=>{Obj
 const uK47={value:0},uKFoto={value:0};for(const[m,k,u]of[[lembar[5].r[0].material,'h47K',uK47],[lembar[5].r[1].material,'fotoKosong',uKFoto]]){m.onBeforeCompile=s=>{s.uniforms.tKs={value:buatMuka(k)};s.uniforms.uKs=u;s.fragmentShader=s.fragmentShader.replace('void main() {','uniform sampler2D tKs;uniform float uKs;void main() {').replace('#include <map_fragment>','#include <map_fragment>\n diffuseColor.rgb=mix(diffuseColor.rgb,diffuse*texture2D(tKs,vMapUv).rgb,uKs);')};m.customProgramCacheKey=()=>'kosong'}
 const NAMA=['judul','daftar','pohonKanan'];let tunda;
 let antre=0,akhirS=0,namaS='';const gambarNama=()=>{antre=0;akhirS=performance.now();sampul(namaS);tulisPena(namaS)};
-const segar=(n,langsung)=>{namaS=n;if(langsung)gambarNama();else if(!antre)antre=setTimeout(gambarNama,Math.max(0,90-(performance.now()-akhirS)));clearTimeout(tunda);tunda=setTimeout(()=>{for(const k of NAMA){HAL[k](muka[k].image.getContext('2d'),n);muka[k].needsUpdate=true}for(const l of lembar)for(const m of l.r)m.material.map.needsUpdate=true},180)};
+const segar=(n,langsung)=>{namaS=n;if(langsung)gambarNama();else if(!antre)antre=setTimeout(gambarNama,Math.max(0,90-(performance.now()-akhirS)));clearTimeout(tunda);tunda=setTimeout(()=>{for(const k of NAMA)ulang(k);for(const l of lembar)for(const m of l.r)m.material.map.needsUpdate=true},180)};
 
 // ---------- susun buku dari satu angka m
 let mLama=-9,kLama=0;const susun=(m,kipas=1)=>{if(Math.abs(m-mLama)<1e-4&&Math.abs(kipas-kLama)<1e-3)return;mLama=m;kLama=kipas;O=io(m/1.05);const p=Math.max(0,m-.7),q=cl(p/LEMBAR),a=(90+90*O)*rad,LS=mix(T+B,.24,O),hx=Math.cos(a)*LS,hy=Math.sin(a)*LS-B/2;punggung.position.set(hx/2-B*.42*(1-O),hy/2-B/4,0);punggung.rotation.z=a;punggung.scale.x=mix(1,.42,O);depan.position.set(hx,hy,0);depan.rotation.z=O*Math.PI;
  GX=mix(0,-.12,O);tR=mix(T,Math.max(.05,T*(1-q*.92)),O);tL=mix(T,Math.max(.03,T*q),O);GY=mix(T,.3,O);const e=.0075;lembar.forEach((l,i)=>{const f=cl((p*(LEMBAR+kipas-1)/LEMBAR-i)/kipas),ff=io(f);profil(ff,mix((LEMBAR-i)*e,(i+1)*e,ff)-LEMBAR*e*(1-O));isiLembar(l.g)});profil(0,Math.max(-.004,(LEMBAR-1-Math.min(p,LEMBAR-1.5))*e*O-.003));isiTepi(blok[0].geometry);profil(1,Math.max(-.004,(p-1)*e-.003));isiTepi(blok[1].geometry);blok[1].visible=q>.004&&O>.9;pita.visible=true;pita.position.x=mix(0,-.7,O);const l=mix(4.5,9.1,O),x=mix(1.55,-.12,O);ao.scale.set(l,5.9,1);ao.position.x=x;ao2.scale.set(l*.86,5.0,1);ao2.position.x=x};
 
-Object.assign(app,{lengkung,rakFoto,meja:S.userData.meja,uPena,barisPena,pena,kartu,lilin3,pohon3,uK47,uKFoto,semuaTekstur:()=>[...Object.values(muka),tTinta,tW,tM,tB,linen,linenN,kulitN,kulit,g1,g2,g3,c1,c2,c3,c4],PONSEL,THREE,S,cam,R,sun,isi,buku,lepas,benda,alas,uFoil,uG,uTer,susun,cahaya,segar,P1,P2,P3,cetak3:[P1,P2,P3],rak,RX,cl,io,mix,rad,T,B,W,H,CW,CH,X,Y,profil,get GXY(){return[GX,GY,tL,tR,O]}});
-segar(app.nama,true);app.onNama=n=>segar(n);app.onLang=()=>{for(const k of['untuk','h46','h47','h47K','foto','fotoKosong','pohonKiri'])if(muka[k]){HAL[k](muka[k].image.getContext('2d'),app.nama);muka[k].needsUpdate=true}segar(app.nama);for(const l of lembar)for(const m of l.r)m.material.map.needsUpdate=true};
+Object.assign(app,{lengkung,rakFoto,meja:S.userData.meja,uPena,barisPena,pena,kartu,lilin3,pohon3,uK47,uKFoto,sisa,napas,semuaTekstur:()=>[tTinta,tW,tM,tB,linen,linenN,kulitN,kulit,g1,g2],PONSEL,THREE,S,cam,R,sun,isi,buku,lepas,benda,alas,uFoil,uG,uTer,susun,cahaya,segar,P1,P2,P3,cetak3:[P1,P2,P3],rak,RX,cl,io,mix,rad,T,B,W,H,CW,CH,X,Y,profil,get GXY(){return[GX,GY,tL,tR,O]}});
+segar(app.nama,true);app.onNama=n=>segar(n);app.onLang=()=>{for(const k of['untuk','h46','h47','h47K','foto','fotoKosong','pohonKiri'])ulang(k);segar(app.nama);for(const l of lembar)for(const m of l.r)m.material.map.needsUpdate=true};
 const {mulai}=await import('./cerita.js');mulai(app);
