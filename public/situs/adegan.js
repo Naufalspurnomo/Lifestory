@@ -8,24 +8,24 @@ const W=3,H=4.1,CW=3.14,CH=4.36,B=.085,T=.62,N=36,LEMBAR=8,PONSEL=innerWidth<760
 // Palet dari tailwind.config.js Lifestory; emas = warna logo (#b49d7c)
 const C={kulit:'#38281b',emas:'#b49d7c',foil:'#e3c79a',krem:'#faf6ed',krem3:'#ece2cc',tinta:'#1d1610',tinta7:'#40342c',tinta5:'#73685f',perunggu:'#82693c',kertas:'#fbf7ee',garis:'#b9a685'};
 
+// sesi ini sudah terbukti tidak sanggup: jangan dicoba lagi
+try{if(!window.__uji&&sessionStorage.getItem('ls-gpu')==='lemah')throw 1}catch(e){if(e===1)throw new Error('3D dilewati')}
 const cv=$('#gl'),R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:!!app.transparan,powerPreference:'high-performance'});
 R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.12;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFShadowMap;
 const S=new THREE.Scene(),cam=new THREE.PerspectiveCamera(26,1,.5,90);S.background=app.transparan?null:new THREE.Color('#2a1f16');
 const aniso=Math.min(8,R.capabilities.getMaxAnisotropy()),TL=new THREE.TextureLoader();
-let jml=0;const maju=()=>app.maju?.(++jml/11);const KECIL=(innerWidth<760)?'-k.webp':'.webp',muat=(f,srgb,rep)=>TL.loadAsync('/situs/img/'+f).then(t=>{maju();if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=aniso;if(rep){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(...rep)}return t});
+let jml=0;const maju=()=>app.maju?.(.06+.44*Math.min(1,++jml/12));const KECIL=(innerWidth<760)?'-k.webp':'.webp',muat=(f,srgb,rep)=>TL.loadAsync('/situs/img/'+f).then(t=>{maju();if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=aniso;if(rep){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(...rep)}return t});
 const gambar=f=>new Promise(r=>{const i=new Image;i.onload=()=>{maju();r(i)};i.onerror=()=>r(null);i.src='/situs/img/'+f});
 const kanvas=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
 const tex=(c,srgb=true)=>{const t=new THREE.CanvasTexture(c);if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=aniso;return t};
 const huruf=Promise.race([Promise.all(['400 90px Playfair','300 90px Playfair','500 30px Playfair','400 60px "Reenie Beanie"'].map(f=>document.fonts.load(f))),new Promise(r=>setTimeout(r,3000))]).catch(()=>{});
-// tiap pekerjaan berat dipotong kecil: browser sempat melayani sentuhan, dan kerja ditunda selama halaman sedang digeser
-let geserT=-1e9;addEventListener('scroll',()=>{geserT=performance.now()},{passive:true});
-const tidur=ms=>new Promise(r=>setTimeout(r,ms)),napas=async(ms=0)=>{await tidur(ms);if(!app.ready)for(let i=0;i<12&&performance.now()-geserT<160;i++)await tidur(50)};
+// pekerjaan berat dipotong kecil supaya layar pembuka tetap bergerak halus
+const napas=(ms=0)=>new Promise(r=>setTimeout(r,ms));
 // yang tidak terlihat di layar pertama dimuat setelah adegan tampil
 const nanti=f=>{const c=kanvas(4,4),g=c.getContext('2d');g.fillStyle='#cfc4ae';g.fillRect(0,0,4,4);const t=tex(c);t.isi=async()=>{if(t.sudah)return;t.sudah=1;const i=new Image;i.src='/situs/img/'+f;try{await i.decode()}catch{return}t.dispose();t.image=i;t.needsUpdate=true;R.initTexture(t)};return t};
 const g3=nanti('gen3.webp'),c1=nanti('c1.webp'),c2=nanti('c2.webp'),c3=nanti('c3.webp'),c4=nanti('c4.webp');let imFilm=null,imMend=null;
 const [linen,linenN,kulitN,kulit,kertasT,imKulit,tanda,g1,g2,imG1]=await Promise.all([muat('linen'+KECIL,1,[20,16]),muat('linen_n'+KECIL,0,[20,16]),muat('kulit_n'+KECIL,0,[1,1]),muat('kulit'+KECIL,1,[1,1]),gambar('kertas'+KECIL),gambar('kulit_h'+KECIL),gambar('tanda.webp'),muat('gen1.webp',1),muat('gen2.webp',1),gambar('gen1.webp'),huruf,g3.isi()]);
 
-document.documentElement.classList.add('potret');
 await napas();
 // ---------- pantulan ruangan
 {const e=new THREE.Scene();e.background=new THREE.Color(.30,.255,.205);const box=(x,y,z,w,h,i,c)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(i),side:2}));m.position.set(x,y,z);m.lookAt(0,0,0);e.add(m)};

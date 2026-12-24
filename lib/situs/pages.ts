@@ -1,34 +1,29 @@
 export const situsPages = {
   beranda: {
-    still: "awal",
     path: "/",
     title: "Lifestory, studio biografi keluarga",
     description:
       "Kami merekam wawancara, merapikan foto lama, lalu menyusunnya menjadi buku dan film yang bisa diwariskan keluarga Anda.",
   },
   galeri: {
-    still: "galeri0",
     path: "/gallery",
     title: "Galeri sampul, Lifestory",
     description:
       "Arah sampul buku biografi Lifestory dan contoh naskah yang bisa dibaca.",
   },
   "pohon-keluarga": {
-    still: "pk",
     path: "/pohon-keluarga",
     title: "Pohon keluarga digital, Lifestory",
     description:
       "Kumpulkan nama, foto, dan cerita keluarga di satu tempat. Gratis, dengan atau tanpa paket studio.",
   },
   tentang: {
-    still: "tentang",
     path: "/about",
     title: "Tentang kami, Lifestory",
     description:
       "Studio di Sidoarjo yang menyusun percakapan, album, dan nama yang jarang disebut menjadi buku, film pendek, dan arsip keluarga.",
   },
   kontak: {
-    still: "kontak",
     path: "/contact",
     title: "Kontak, Lifestory",
     description:
@@ -55,7 +50,6 @@ export function renderSitusHtml(
   const page = situsPages[pageId];
   const values: Record<string, string> = {
     HALAMAN: pageId,
-    DIAM: page.still,
     V: version.replace(/[^\w-]/g, ""),
     TURNSTILE: turnstileSiteKey?.trim() ?? "",
     JUDUL: page.title,
