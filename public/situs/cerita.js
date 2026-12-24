@@ -92,19 +92,25 @@ function frame(now,dt){t0??=now-4000;const y=scrollY;if(y>akhir+vh*.1&&terbang<=
  // lensa
  const U=L.u;U.t.value=t%10;U.fokus.value.set(c.fy,.17,Math.max(c.tilt*pegas(jauh,hemat>1?0:1,2,dt),0));U.vig.value=c.vig;U.cahaya.value=.55;U.terang.value=mix(.0,1,cl(buka*2.4));U.latar.value=c.latar;
  U.muncul.value=adaK?halus(.002,.012,c.kartu):ada?halus(.002,.012,c.naik):1;L.gambar(S,cam,adaK||ada)}
-let rw=0,rh=0;addEventListener('resize',()=>{const w=akar.clientWidth,h=kanvas.clientHeight;if(w===rw&&h===rh)return;rw=w;rh=h;susunCerita()});app.susunCerita=susunCerita;app.tinggi=()=>kanvas.clientHeight||innerHeight;
+let rw=0,rh=0;addEventListener('resize',()=>{if(app.stop)return;const w=akar.clientWidth,h=kanvas.clientHeight;if(w===rw&&h===rh)return;rw=w;rh=h;susunCerita()});app.susunCerita=susunCerita;app.tinggi=()=>kanvas.clientHeight||innerHeight;
 app.pindah=v=>{app.tampilan=v;susunCerita();terbang=balik=calm?0:1};
 const lama=app.onNama;app.onNama=n=>{lama(n);tekan[1]=Math.min(.3,tekan[1]+.16)};
 susunCerita();
 // pemanasan: semua shader dan tekstur masuk GPU sebelum tirai dibuka
-Object.assign(cur,tujuan(scrollY));for(const o of[pena,kartu,lepas,pohon3.G,lilin3.f,lilin3.as,lilin3.halo])o.visible=true;for(const x of app.semuaTekstur()){R.initTexture(x);await app.napas()}cam.position.set(1,9,9);cam.lookAt(1,0,0);cam.updateMatrixWorld();try{await R.compileAsync(S,cam)}catch{}
+Object.assign(cur,tujuan(scrollY));for(const o of[pena,kartu,lepas,pohon3.G,lilin3.f,lilin3.as,lilin3.halo])o.visible=true;for(const x of app.semuaTekstur()){R.initTexture(x);await app.napas()}cam.position.set(1,9,9);cam.lookAt(1,0,0);cam.updateMatrixWorld();
+// siapkan shader untuk sasaran gambar yang benar (lensa, bukan layar), supaya tidak dibuat dua kali
+R.setRenderTarget(L.A);cam.layers.enable(1);try{await R.compileAsync(S,cam)}catch{}cam.layers.set(0);await L.siapkan(app.napas);R.setRenderTarget(null);await app.napas();
 for(const o of[kartu,lepas]){for(const[m]of o.userData.lapis){const b=new THREE.Mesh(m.geometry,new THREE.MeshBasicMaterial({colorWrite:false,depthWrite:false,side:2}));b.castShadow=true;b.position.copy(o===m?new THREE.Vector3():m.position);o.add(b);m.castShadow=false;m.layers.set(1);if(o===lepas)break}}lepas.userData.lapis[1][0].layers.set(1);
 await app.napas();L.gambar(S,cam,true);await app.napas();
 // ukur kemampuan GPU di balik tirai, supaya ketajaman tidak turun di tengah cerita
-{const gl=R.getContext(),b=new Uint8Array(4),ukur=()=>{const n=performance.now();for(let i=0;i<2;i++){L.gambar(S,cam);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,b)}return(performance.now()-n)/2};ukur();let ms=ukur();while(ms>11&&dpr>1&&!window.__uji){dpr=Math.max(1,dpr-.25);susunCerita();ms=ukur()}if(ms>20&&!window.__uji){hemat=1;sun.shadow.mapSize.set(1024,1024);sun.shadow.map?.dispose();sun.shadow.map=null}}
+{const gl=R.getContext(),b=new Uint8Array(4),ukur=async()=>{let m=1e9;for(let i=0;i<2;i++){await app.napas();const n=performance.now();L.gambar(S,cam);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,b);m=Math.min(m,performance.now()-n)}return m};await ukur();
+ let ms=await ukur();if(!window.__uji){while(ms>11&&dpr>1){dpr=Math.max(1,dpr-(ms>22?.5:.25));susunCerita();ms=await ukur()}
+ if(ms>20){hemat=1;sun.shadow.mapSize.set(1024,1024);sun.shadow.map?.dispose();sun.shadow.map=null;await ukur();ms=await ukur()}
+ // perangkat yang tetap tidak sanggup: lebih baik gambar diam yang lancar daripada 3D yang patah
+ if(ms>48){app.stop=true;app.onNama=()=>{};for(const k of['onLang','pindah','susunCerita','tinggi','tiap'])app[k]=undefined;R.dispose();R.forceContextLoss();app.gagal();return}}}
 let last=performance.now(),lambat=0,tA=1e15;const loop=now=>{if(app.stop)return;const dt=Math.min(.05,(now-last)/1000);last=now;app.lenis?.raf(now);const ys=scrollY;if(ys!==yL){yL=ys;app.spy()}frame(now,dt);app.tiap?.(now);
  if(scrollY<akhir&&now-tA>2500){lambat=lambat*.96+(dt>.0245?.04:0);if(lambat>(Math.abs(app.lenis?.velocity||0)<.2?.6:.9)){lambat=0;hemat++;if(dpr>1)dpr=Math.max(1,dpr-.35);susunCerita()}}requestAnimationFrame(loop)};
 app.langkah=(t,dt)=>frame(t,dt);app.fast=n=>{let t=Math.max(performance.now(),t0||0)+4000;const r=L.gambar,r2=R.render;L.gambar=()=>{};R.render=()=>{};for(let i=0;i<n;i++)frame(t+=33,.033);L.gambar=r;R.render=r2;frame(t+33,.033)};app.cur=cur;
-if(app.tampilan!=='beranda'||scrollY>innerHeight*.5)await app.sisa();app.ready=true;
+await app.sisa();app.ready=true;
 // gambar pembuka memudar setelah beberapa frame pertama benar-benar tergambar
-requestAnimationFrame(n=>{last=tA=n;loop(n);setTimeout(()=>{akar.classList.add('hidup');setTimeout(()=>app.sisa(),calm?0:1100)},60)})}
+requestAnimationFrame(n=>{last=tA=n;loop(n);setTimeout(()=>{akar.classList.add('hidup');app.halus?.()},60)})}

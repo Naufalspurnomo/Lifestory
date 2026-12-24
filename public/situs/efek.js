@@ -25,7 +25,7 @@ export function lensa(R,ringan){
  }`});
  const depan=new THREE.ShaderMaterial({uniforms:u,vertexShader:vs,fragmentShader:akhir.fragmentShader,defines:{DEPAN:1},depthTest:false,depthWrite:false,transparent:true,blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor}),bening=new THREE.Color(0);
  const lukis=(m,t)=>{q.material=m;R.setRenderTarget(t);R.render(s,cam)};const blur=(dari,T,k)=>{const w=T[0].width,h=T[0].height;kabur.uniforms.a.value=dari;kabur.uniforms.d.value.set(k/w,0);lukis(kabur,T[1]);kabur.uniforms.a.value=T[1].texture;kabur.uniforms.d.value.set(0,k/h);lukis(kabur,T[0])};
- return{u,A,ukuran(w,h){A.setSize(w,h);for(const x of B)x.setSize(Math.ceil(w/3),Math.ceil(h/3));for(const x of C)x.setSize(Math.ceil(w/8),Math.ceil(h/8));u.asp.value=w/h;u.tx.value.set(1/w,1/h)},
+ return{u,A,async siapkan(jeda){for(const[m,t]of[[kabur,B[0]],[akhir,null],[depan,null]]){q.material=m;R.setRenderTarget(t);try{await R.compileAsync(s,cam)}catch{}await jeda()}},ukuran(w,h){A.setSize(w,h);for(const x of B)x.setSize(Math.ceil(w/3),Math.ceil(h/3));for(const x of C)x.setSize(Math.ceil(w/8),Math.ceil(h/8));u.asp.value=w/h;u.tx.value.set(1/w,1/h)},
   gambar(S,c,adaDepan){R.shadowMap.autoUpdate=true;R.setRenderTarget(A);R.render(S,c);blur(A.texture,B,1);blur(B[0].texture,C,1.25);lukis(akhir,null);if(!adaDepan)return;
    // benda yang terangkat: digambar terpisah supaya tetap tajam, lalu lewat lensa yang sama
    const bg=S.background,al=R.getClearAlpha();S.background=null;R.setClearColor(bening,0);c.layers.set(1);R.shadowMap.autoUpdate=false;R.setRenderTarget(A);R.render(S,c);c.layers.set(0);S.background=bg;R.setClearColor(bening,al);R.autoClear=false;lukis(depan,null);R.autoClear=true;R.shadowMap.autoUpdate=true}}}
